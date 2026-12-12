@@ -46,11 +46,17 @@ const OO = (() => {
     return best && best.d <= 16 ? best : null;
   }
   function flatten(layer) {
-    let flat = ''; const map = [];
+    let flat = ''; const map = []; let prev = null;
     for (const sp of layer.querySelectorAll('span')) {
       const node = spanText(sp); if (!node) continue;
-      const t = node.data;
-      if (flat && !/\s$/.test(flat) && !/^\s/.test(t)) flat += ' ';
+      const t = node.data, r = sp.getBoundingClientRect();
+      if (flat) {
+        // paragraf/sütun/başlık aralığı: satır boşluğundan büyük dikey fark ya da yukarı sıçrama
+        const brk = prev && (r.top - prev.bottom > r.height * 0.8 || r.top < prev.top - r.height);
+        if (brk) flat = flat.replace(/\s+$/, '') + '\n';
+        else if (!/\s$/.test(flat) && !/^\s/.test(t)) flat += ' ';
+      }
+      prev = r;
       map.push({ node, sp, start: flat.length, len: t.length });
       flat += t;
     }
@@ -73,8 +79,8 @@ const OO = (() => {
     const ent = map.find(e => e.node === hit.node); if (!ent) return null;
     const p0 = ent.start + hit.start, p1 = ent.start + hit.end;
     let s = 0, e = flat.length;
-    for (let i = p0 - 1; i >= 0 && p0 - i < 700; i--) if (isBoundary(flat, i)) { s = i + 1; break; }
-    for (let i = p1; i < flat.length && i - p1 < 700; i++) if (isBoundary(flat, i)) { e = i + 1; while (e < flat.length && /['"”’)\]]/.test(flat[e])) e++; break; }
+    for (let i = p0 - 1; i >= 0 && p0 - i < 700; i--) if (flat[i] === '\n' || isBoundary(flat, i)) { s = i + 1; break; }
+    for (let i = p1; i < flat.length && i - p1 < 700; i++) if (flat[i] === '\n') { e = i; break; } else if (isBoundary(flat, i)) { e = i + 1; while (e < flat.length && /['"”’)\]]/.test(flat[e])) e++; break; }
     while (s < e && /\s/.test(flat[s])) s++;
     const text = flat.slice(s, e).replace(/\s+/g, ' ').trim();
     const at = o => map.find(m => o >= m.start && o <= m.start + m.len) || map.find(m => m.start >= o) || map[map.length - 1];
