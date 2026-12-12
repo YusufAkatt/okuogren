@@ -1,0 +1,98 @@
+[
+{
+"f": "peterrabbit",
+"t": "The Tale of Peter Rabbit",
+"a": "Beatrix Potter",
+"l": "kolay"
+},
+{
+"f": "nutkin",
+"t": "The Tale of Squirrel Nutkin",
+"a": "Beatrix Potter",
+"l": "kolay"
+},
+{
+"f": "jemima",
+"t": "The Tale of Jemima Puddle-Duck",
+"a": "Beatrix Potter",
+"l": "kolay"
+},
+{
+"f": "benjamin",
+"t": "The Tale of Benjamin Bunny",
+"a": "Beatrix Potter",
+"l": "kolay"
+},
+{
+"f": "tomkitten",
+"t": "The Tale of Tom Kitten",
+"a": "Beatrix Potter",
+"l": "kolay"
+},
+{
+"f": "velveteen",
+"t": "The Velveteen Rabbit",
+"a": "Margery Williams",
+"l": "kolay"
+},
+{
+"f": "aesop",
+"t": "Aesop's Fables",
+"a": "Aesop",
+"l": "kolay"
+},
+{
+"f": "happyprince",
+"t": "The Happy Prince and Other Tales",
+"a": "Oscar Wilde",
+"l": "kolay"
+},
+{
+"f": "justso",
+"t": "Just So Stories",
+"a": "Rudyard Kipling",
+"l": "kolay"
+},
+{
+"f": "englishfairy",
+"t": "English Fairy Tales",
+"a": "Joseph Jacobs",
+"l": "kolay"
+},
+{
+"f": "andersen",
+"t": "Andersen's Fairy Tales",
+"a": "Hans Christian Andersen",
+"l": "kolay"
+},
+{
+"f": "grimm",
+"t": "Grimms' Fairy Tales",
+"a": "Brothers Grimm",
+"l": "kolay"
+},
+{
+"f": "raggedy",
+"t": "Raggedy Ann Stories",
+"a": "Johnny Gruelle",
+"l": "kolay"
+},
+{
+"f": "lookingglass",
+"t": "Through the Looking-Glass",
+"a": "Lewis Carroll",
+"l": "kolay"
+},
+{
+"f": "pinocchio",
+"t": "Pinocchio: The Tale of a Puppet",
+"a": "Carlo Collodi",
+"l": "kolay"
+},
+{
+"f": "dolittle",
+"t": "The Story of Doctor Dolittle",
+"a": "Hugh Lofting",
+"l": "kolay"
+}
+]

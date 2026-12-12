@@ -58,4 +58,5 @@
   const old = window.renderLibrary;
   window.renderLibrary = function () { old.apply(this, arguments); render(); };
   render();
+  fetch('kitaplar-masal.json').then(r => r.json()).then(x => { BOOKS.push(...x); render(); }).catch(() => {});
 })();
