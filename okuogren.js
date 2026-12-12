@@ -151,7 +151,7 @@ const OO = (() => {
     if (!sen || sen.text.length < 2) return;
     const rect = highlight(layer, sen.range);
     const P = openPanel('Cümle çevirisi', rect);
-    const orig = h('div', { class: 'ooOrig' }, sen.text);
+    const orig = (typeof KW !== 'undefined' && KW.wordify) ? KW.wordify(sen.text) : h('div', { class: 'ooOrig' }, sen.text);
     const tr = h('div', { class: 'ooTr loading' }, 'Çevriliyor…');
     const extra = h('div', { class: 'ooExtra' });
     const bSimple = h('button', { class: 'ooBtn' }, 'Basitçe anlat');
@@ -215,5 +215,6 @@ const OO = (() => {
   document.addEventListener('DOMContentLoaded', () => setTimeout(init, 0));
   if (document.readyState !== 'loading') setTimeout(init, 0);
 
-  return { textLayer, speak, closePanel, openPanel, findWord, sentenceAt, highlight };
+  const isOpen = el => !!panel && (!el || panel === el);
+  return { textLayer, speak, closePanel, openPanel, findWord, sentenceAt, highlight, isOpen };
 })();

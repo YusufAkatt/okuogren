@@ -1,0 +1,53 @@
+/* OkuÖğren: kelime paneli, defter ve tekrar kartları (mevcut tasarım dili: cam panel, yay animasyonu, iOS tarzı liste) */
+.kwTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.kwWord{font-size:26px;font-weight:700;letter-spacing:-.3px}
+.kwIpa{font-size:15px;color:var(--muted)}
+.kwSpk{width:36px;height:36px;border-radius:50%;background:var(--fill);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;margin-left:auto;transition:opacity .15s,transform .2s var(--spring)}
+.kwSpk:active{opacity:.5;transform:scale(.92)}
+.kwSpk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kwChip{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--fill);border-radius:7px;padding:2px 8px;margin-bottom:8px}
+.kwChip[hidden]{display:none}
+.kwAlt{font-size:14px;color:var(--muted);margin:-4px 0 8px;line-height:1.4}
+.kwNote{font-size:12.5px;color:var(--muted);margin-bottom:6px;line-height:1.35}
+.kwNote:empty,.kwAlt:empty,.kwEx:empty{display:none}
+.kwTrEx{font-size:14px;color:var(--muted);margin-top:2px;line-height:1.35}
+.ooBtn.kwSave.on{background:var(--accent);color:var(--on-accent)}
+.kwTap{border-radius:4px;transition:background .15s}
+.kwTap:active{background:var(--fill)}
+.ooOrig .kwTap{color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+
+#kwStrip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:16px;color:var(--muted);font-size:20px;transition:opacity .15s,transform .2s var(--spring)}
+#kwStrip[hidden]{display:none}
+#kwStrip:active{opacity:.6;transform:scale(.985)}
+#kwStrip .grow{flex:1;min-width:0}
+#kwStrip .l1{font-size:16px;font-weight:600;color:var(--text)}
+#kwStrip .l2{font-size:13px;color:var(--muted);margin-top:2px}
+.kwBadge{min-width:22px;height:22px;border-radius:11px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+
+.kwHero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.kwHero .l1{font-weight:600;font-size:16px}
+.kwHero .l2{font-size:13px;color:var(--muted);margin-top:2px}
+.kwHero .btn:disabled{opacity:.4}
+.kwSearch{width:100%;border:0;border-radius:11px;padding:9px 12px;background:var(--fill);color:var(--text);font-size:17px;outline:none;margin-bottom:12px}
+.kwSearch::placeholder{color:var(--muted)}
+.kwRow{border-bottom:.5px solid var(--line)}
+.kwRow:last-child{border-bottom:0}
+.kwRow .item{border-bottom:0}
+.kwIpaS{font-weight:400;font-size:13px;color:var(--muted)}
+.kwDue{font-size:12px;color:var(--muted);flex:none}
+.kwDue.now{color:var(--accent);font-weight:600}
+.kwDet{padding:0 14px 14px}
+.kwDet[hidden]{display:none}
+.kwDl{font-size:15px;line-height:1.4;margin-top:6px}
+.kwDel{color:var(--red)}
+
+.kwCard{max-width:520px;margin:18px auto 0;background:var(--card);border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;animation:rise .5s var(--spring) both}
+.kwProg{font-size:13px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.kwFront{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;padding:14px 0}
+.kwFront .kwSpk{margin:8px 0 0}
+.kwBig{font-size:32px;font-weight:700;text-align:center;letter-spacing:-.4px}
+.kwBack{border-top:.5px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.kwBack[hidden],.kwAns[hidden]{display:none}
+.kwMean{font-size:22px;font-weight:600;line-height:1.3}
+.kwAns{display:flex;gap:8px}
+.kwAns .btn{flex:1;padding:12px 6px}

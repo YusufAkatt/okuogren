@@ -1,5 +1,5 @@
 const CACHE = 'okuogren-v4';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'ai.js', 'okuogren.js', 'manifest.json', 'pdf.min.js', 'pdf.worker.min.js',
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'ai.js', 'okuogren.js', 'kelime.js', 'kelime.css', 'manifest.json', 'pdf.min.js', 'pdf.worker.min.js',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 // reload: tarayıcının HTTP önbelleğini atla, her zaman sunucudaki güncel dosyayı al
