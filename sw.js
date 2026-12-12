@@ -1,5 +1,5 @@
 // SÜRÜM: sitede her değişiklik yayınlanmadan önce bu numarayı 1 artır (bkz. SURUM-NOTU.md).
-const SURUM = '9';
+const SURUM = '10';
 const CACHE = 'pages-v' + SURUM;
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'guncelle.js', 'ai.js', 'quota.js', 'quota.css', 'okuogren.js', 'kok.js', 'kelime.js', 'kelime.css', 'catalog.js', 'kitaplar-masal.json', 'cloud.js', 'cloud.css', 'firebase-config.js', 'manifest.json', 'favicon.png', 'pdf.min.js', 'pdf.worker.min.js',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
