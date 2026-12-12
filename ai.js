@@ -13,8 +13,12 @@ const AI = {
   async worker(task, body) {
     const ep = this.endpoint(); if (!ep) throw new Error('no-endpoint');
     const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ task }, body)) });
-    if (!r.ok) throw new Error('worker-' + r.status);
-    return r.json();
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (j && j._q) AIQ.set(j._q);
+    if (!r.ok) { if (r.status === 429) AIQ.full(); throw new Error('worker-' + r.status); }
+    if (!AIQ.server()) AIQ.bump();
+    if (j) delete j._q;
+    return j;
   },
 
   /* cümle çevirisi: İngilizce -> Türkçe */

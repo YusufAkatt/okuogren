@@ -1233,6 +1233,10 @@ function showSettings() {
       h('div', { class: 'grow' }, h('div', { class: 'l1' }, 'Başarı sesi'), h('div', { class: 'l2' }, 'iPhone sessiz moddaysa ses çalmaz.')), asw2)));
   b.append(h('p', { class: 'muted' }, 'Kitap açıkken ve ekrana dokunuyorken süre kendiliğinden sayılır. Günde en az 1 dk okuyunca seri artar.'));
 
+  b.append(h('h4', { class: 'sec' }, 'Yapay zeka limiti'));
+  b.append(AIQ.bar(false));
+  b.append(h('p', { class: 'muted' }, 'Çeviri ve kelime anlamı için günlük ücretsiz hakkın. Dolunca ücretsiz genel çeviri kullanılır.'));
+
   b.append(h('h4', { class: 'sec' }, 'Yardım'));
   b.append(h('div', { class: 'list' },
     h('button', { class: 'item', onclick: () => { document.querySelectorAll('.sheet').forEach(s => s.remove()); tourStart(); } },

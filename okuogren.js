@@ -133,7 +133,7 @@ const OO = (() => {
     const head = h('div', { class: 'ooHead' }, h('span', { class: 'ooTitle' }, title),
       h('button', { class: 'ooX', 'aria-label': 'Kapat', onclick: closePanel }, '×'));
     const body = h('div', { class: 'ooBody' });
-    el.append(head, body);
+    el.append(head, AIQ.bar(true), body);
     document.body.append(el);
     panel = el;
     const keepVisible = () => {                       // vurgulanan cümle panelin altında kalmasın

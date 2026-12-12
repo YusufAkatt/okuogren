@@ -1,0 +1,8 @@
+.aiq{margin:2px 0 10px;padding:10px 12px;border-radius:12px;background:var(--fill);font-size:13px}
+.aiq.c{padding:6px 0;margin:0 0 6px;background:none}
+.aiqT{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.aiqT b{color:var(--text,inherit);font-weight:600}
+.aiqB{height:5px;border-radius:3px;background:rgba(128,128,128,.25);margin-top:6px;overflow:hidden}
+.aiqB i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:width .5s}
+.aiq.low .aiqB i{background:#ff9f0a}.aiq.empty .aiqB i{background:#ff453a}
+.aiqN{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.35}
