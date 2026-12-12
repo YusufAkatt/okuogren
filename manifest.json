@@ -1,6 +1,6 @@
 {
-  "name": "Pagely",
-  "short_name": "Pagely",
+  "name": "Pages & Pages",
+  "short_name": "Pages & Pages",
   "description": "İngilizce kitap okurken cümle ve kelime çevirisi.",
   "start_url": "./",
   "scope": "./",

@@ -1,5 +1,5 @@
 'use strict';
-/* Pagely – Hazır kitaplar (telifsiz, Project Gutenberg metinlerinden PDF) */
+/* Pages & Pages – Hazır kitaplar (telifsiz, Project Gutenberg metinlerinden PDF) */
 (function () {
   const BOOKS = [
     { f: 'alice', t: "Alice's Adventures in Wonderland", a: 'Lewis Carroll', l: 'kolay' },

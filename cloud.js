@@ -1,5 +1,5 @@
 'use strict';
-/* Pagely – Google ile giriş + bulut senkronu (Firebase Auth + Firestore, ücretsiz) */
+/* Pages & Pages – Google ile giriş + bulut senkronu (Firebase Auth + Firestore, ücretsiz) */
 (function () {
   const cfg = window.FB_CONFIG;
   if (!cfg) return;

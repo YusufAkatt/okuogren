@@ -1,4 +1,4 @@
-/* Pagely: kelime paneli, defter ve tekrar kartları (mevcut tasarım dili: cam panel, yay animasyonu, iOS tarzı liste) */
+/* Pages & Pages: kelime paneli, defter ve tekrar kartları (mevcut tasarım dili: cam panel, yay animasyonu, iOS tarzı liste) */
 .kwTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
 .kwWord{font-size:26px;font-weight:700;letter-spacing:-.3px}
 .kwIpa{font-size:15px;color:var(--muted)}

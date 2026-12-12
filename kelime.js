@@ -1,5 +1,5 @@
 'use strict';
-/* Pagely: kelime anlamı paneli, kelime defteri ve aralıklı tekrar kartları.
+/* Pages & Pages: kelime anlamı paneli, kelime defteri ve aralıklı tekrar kartları.
    Veri şimdilik cihazda (IndexedDB 'vocab'). okuogren.js'den sonra, app.js'den önce yüklenir;
    app.js'deki h(), S, sc(), DB, sheet(), toast(), setIcon() vb. çağrı anında hazırdır. */
 const KW = (() => {

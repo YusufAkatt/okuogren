@@ -1,4 +1,4 @@
-/* Pagely yapay zeka aracısı (Cloudflare Worker, ücretsiz katman).
+/* Pages & Pages yapay zeka aracısı (Cloudflare Worker, ücretsiz katman).
    Gemini anahtarı sitede değil burada, "GEMINI_KEY" gizli değişkeninde saklanır.
    İsteğe bağlı: ALLOWED_ORIGIN (sitenin adresi), GEMINI_MODEL. */
 const PROMPTS = {
@@ -12,7 +12,7 @@ export default {
     const origin = env.ALLOWED_ORIGIN || '*';
     const cors = { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (req.method !== 'POST') return new Response('Pagely', { headers: cors });
+    if (req.method !== 'POST') return new Response('Pages & Pages', { headers: cors });
     let b; try { b = await req.json(); } catch (e) { return new Response('bad', { status: 400, headers: cors }); }
     const make = PROMPTS[b.task];
     if (!make || !b.text && !b.word) return new Response('bad', { status: 400, headers: cors });
