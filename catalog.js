@@ -28,6 +28,8 @@
       if (!r.ok) throw new Error(r.status);
       const blob = await r.blob();
       await addFiles([new File([blob], b.t + '.pdf', { type: 'application/pdf' })]);
+      const nb = S.books.find(x => !x.deletedAt && (x.orig || x.name) === b.t);
+      if (nb) { busy = false; render(); openBook(nb.id); return; }
     } catch (e) { toast('İndirilemedi. İnternetini kontrol et.'); }
     busy = false; render();
   }

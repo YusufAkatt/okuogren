@@ -1,4 +1,4 @@
-const CACHE = 'okuogren-v5';
+const CACHE = 'okuogren-v6';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'ai.js', 'okuogren.js', 'kelime.js', 'kelime.css', 'catalog.js', 'cloud.js', 'cloud.css', 'firebase-config.js', 'manifest.json', 'pdf.min.js', 'pdf.worker.min.js',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
