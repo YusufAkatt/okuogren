@@ -1,5 +1,5 @@
 'use strict';
-/* OkuÖğren – Google ile giriş + bulut senkronu (Firebase Auth + Firestore, ücretsiz) */
+/* Pagely – Google ile giriş + bulut senkronu (Firebase Auth + Firestore, ücretsiz) */
 (function () {
   const cfg = window.FB_CONFIG;
   if (!cfg) return;

@@ -1,5 +1,5 @@
 'use strict';
-/* OkuÖğren: metin katmanı, cümleye uzun basınca çeviri, kelime paneli. app.js'den sonra değil, önce yüklenir;
+/* Pagely: metin katmanı, cümleye uzun basınca çeviri, kelime paneli. app.js'den sonra değil, önce yüklenir;
    app.js'deki h(), S, sc(), DB vb. çağrı anında hazır olur. */
 const OO = (() => {
   const WORD_RE = /[\p{L}\p{M}]+(?:['’][\p{L}]+)*(?:-[\p{L}]+)*/gu;

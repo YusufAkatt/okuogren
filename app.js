@@ -1,5 +1,5 @@
 'use strict';
-/* OkuÖğren – PWA. Tüm veri telefonda (IndexedDB) saklanır. */
+/* Pagely – PWA. Tüm veri telefonda (IndexedDB) saklanır. */
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
 
 /* ---------- yardımcılar ---------- */
