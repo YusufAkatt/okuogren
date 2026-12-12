@@ -28,8 +28,10 @@ export default {
     const origin = env.ALLOWED_ORIGIN || '*';
     const cors = { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
+    const JH = Object.assign({ 'Content-Type': 'application/json' }, cors);
     if (req.method !== 'POST') return new Response('Pages & Pages', { headers: cors });
     let b; try { b = await req.json(); } catch (e) { return new Response('bad', { status: 400, headers: cors }); }
+    if (b.task === 'quota') return new Response(JSON.stringify({ _q: await quota(env, false) }), { headers: JH });
     const make = PROMPTS[b.task];
     if (!make || !b.text && !b.word) return new Response('bad', { status: 400, headers: cors });
     if (String(b.text || '').length > 1500) return new Response('long', { status: 413, headers: cors });
