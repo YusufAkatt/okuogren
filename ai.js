@@ -2,7 +2,7 @@
 /* Yapay zeka ve çeviri servisi.
    Asıl yol: ücretsiz sunucusuz katmandaki (Cloudflare Worker) küçük aracı; anahtar orada saklanır.
    Aracı kurulana kadar çeviri için internetteki ücretsiz çeviri uçları denenir. */
-const AI_ENDPOINT = '';   // Worker adresi buraya yazılacak (örn. https://okuogren-ai.kullanici.workers.dev)
+const AI_ENDPOINT = 'https://shiny-wildflower-210b.yusufakat563.workers.dev';
 
 const AI = {
   endpoint() { return (localStorage.getItem('aiEndpoint') || AI_ENDPOINT || '').replace(/\/$/, ''); },
