@@ -1,0 +1,17 @@
+#catalog{margin:6px 16px 14px;background:var(--card,var(--fill));border-radius:16px;padding:6px 14px 12px}
+.catHead{display:flex;justify-content:space-between;align-items:center;min-height:40px;font-weight:700;font-size:17px}
+.catC{color:var(--muted)}
+.catBar{display:flex;gap:8px;margin:2px 0 8px;flex-wrap:wrap}
+.catF{padding:6px 14px;border-radius:999px;background:var(--fill);color:var(--accent);font-size:14px;font-weight:600}
+.catF.on{background:var(--accent);color:#fff}
+.catItem{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:.5px solid rgba(128,128,128,.25)}
+.catInfo{flex:1;min-width:0}
+.catName{font-size:15px;font-weight:600;line-height:1.25}
+.catAu{font-size:13px;color:var(--muted)}
+.catLv{color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.catGet{padding:8px 12px;border-radius:10px;background:var(--fill);color:var(--accent);font-size:14px;font-weight:600;white-space:nowrap}
+.catGet:disabled{opacity:.5}
+.catNote{font-size:12px;margin:8px 0 0}
+#cloudRow{margin:4px 16px 8px;display:flex;align-items:center;gap:10px}
+.cloudBtn{padding:9px 16px;border-radius:12px;background:var(--fill);color:var(--accent);font-size:15px;font-weight:600}
+.cloudWho{font-size:13px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
