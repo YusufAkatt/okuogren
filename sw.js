@@ -1,5 +1,7 @@
-const CACHE = 'pages-v8';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'ai.js', 'quota.js', 'quota.css', 'okuogren.js', 'kok.js', 'kelime.js', 'kelime.css', 'catalog.js', 'kitaplar-masal.json', 'cloud.js', 'cloud.css', 'firebase-config.js', 'manifest.json', 'favicon.png', 'pdf.min.js', 'pdf.worker.min.js',
+// SÜRÜM: sitede her değişiklik yayınlanmadan önce bu numarayı 1 artır (bkz. SURUM-NOTU.md).
+const SURUM = '9';
+const CACHE = 'pages-v' + SURUM;
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'guncelle.js', 'ai.js', 'quota.js', 'quota.css', 'okuogren.js', 'kok.js', 'kelime.js', 'kelime.css', 'catalog.js', 'kitaplar-masal.json', 'cloud.js', 'cloud.css', 'firebase-config.js', 'manifest.json', 'favicon.png', 'pdf.min.js', 'pdf.worker.min.js',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 // reload: tarayıcının HTTP önbelleğini atla, her zaman sunucudaki güncel dosyayı al
@@ -21,3 +23,6 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
+
+// sayfa sürüm numarasını sorarsa söyle
+self.addEventListener('message', e => { if (e.data === 'surum' && e.ports[0]) e.ports[0].postMessage(SURUM); });
