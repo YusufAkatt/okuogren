@@ -506,7 +506,7 @@ async function addFiles(files) {
     } catch (e) {
       console.error(e);
       loading('');
-      await modal({ title: 'Eklenemedi', text: '"' + name + '" açılamadı. Dosya bozuk ya da şifreli olabilir.' });
+      await modal({ title: 'Eklenemedi', text: '"' + name + '" açılamadı.\n' + String(e && (e.name + ': ' + e.message) || e) });
     }
   }
   loading('');
