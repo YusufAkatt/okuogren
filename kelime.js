@@ -83,7 +83,7 @@ const KW = (() => {
     const P = OO.openPanel('Kelime', rect);
     const myPanel = P.el;
     const alive = () => OO.isOpen(myPanel);
-    const st = { word, anlam: '', alt: [], tur: '', okunus: '', ornek: '', ornekTr: '', tanim: '', ctxAi: false, done: false };
+    const st = { root: '', rootP: null, word, anlam: '', alt: [], tur: '', okunus: '', ornek: '', ornekTr: '', tanim: '', ctxAi: false, done: false };
     const wordEl = h('span', { class: 'kwWord' }, word);
     const ipaEl = h('span', { class: 'kwIpa' });
     const listen = h('button', { class: 'kwSpk', 'aria-label': 'Dinle', onclick: () => OO.speak(word, 0.8) });
@@ -92,24 +92,33 @@ const KW = (() => {
     const tur = h('span', { class: 'kwChip', hidden: '' });
     const meaning = h('div', { class: 'ooTr loading' }, 'Bakılıyor…');
     const alt = h('div', { class: 'kwAlt' });
+    const rootEl = h('div', { class: 'kwRoot', hidden: '' });
     const note = h('div', { class: 'kwNote' });
     const ex = h('div', { class: 'kwEx' });
     const dfn = h('div', { class: 'kwEx' });
     const bSave = h('button', { class: 'ooBtn kwSave' });
     const bSpeak = h('button', { class: 'ooBtn', onclick: () => OO.speak(word, 0.8) }, 'Dinle');
-    P.body.append(top, tur, meaning, alt, note, ex, dfn, h('div', { class: 'ooRow' }, bSave, bSpeak));
+    P.body.append(top, rootEl, tur, meaning, alt, note, ex, dfn, h('div', { class: 'ooRow' }, bSave, bSpeak));
     requestAnimationFrame(P.keepVisible);
 
-    const paintSave = () => { const f = find(word); bSave.textContent = f ? 'Defterde ✓ (çıkar)' : 'Deftere ekle'; bSave.classList.toggle('on', !!f); };
+    const base = () => st.root || word;                // deftere eksiz hali kaydedilir
+    const findRec = () => find(base()) || find(word);
+    const paintSave = () => { const f = findRec(); bSave.textContent = f ? 'Defterde ✓ (çıkar)' : (st.root ? 'Deftere ekle (' + st.root + ')' : 'Deftere ekle'); bSave.classList.toggle('on', !!f); };
     paintSave();
     bSave.onclick = async () => {
-      const f = find(word);
+      const f = findRec();
       if (f) { await remove(f.id); toast('Defterden çıkarıldı', 1400); }
       else {
-        await save({ id: keyOf(word), word, anlam: st.anlam, alt: st.alt, tur: st.tur, okunus: st.okunus, ornek: st.ornek, ornekTr: st.ornekTr,
-          tanim: st.tanim, cumle: sentence || '', kitap: (typeof S !== 'undefined' && S.cur && S.cur.name) || '', kitapId: (typeof S !== 'undefined' && S.cur && S.cur.id) || '',
-          added: Date.now(), due: Date.now(), interval: 0, ease: 2.3, reps: 0, lapses: 0 });
-        toast('Kelime defterine eklendi', 1400);
+        if (st.rootP) await st.rootP;
+        const b = base(), r = !!st.root;
+        const old = find(b);
+        const rec = { id: keyOf(b), word: b, anlam: r ? (st.kAnlam || st.anlam) : st.anlam, alt: r ? (st.kAlt || []) : st.alt, tur: r ? (st.kTur || st.tur) : st.tur,
+          okunus: r ? (st.kOkunus || '') : st.okunus, ornek: (r && st.kOrnek) || st.ornek, ornekTr: (r && st.kOrnek) ? '' : st.ornekTr,
+          tanim: r ? (st.kTanim || st.tanim) : st.tanim, formlar: r && keyOf(word) !== b ? [word] : [], cumle: sentence || '',
+          kitap: (typeof S !== 'undefined' && S.cur && S.cur.name) || '', kitapId: (typeof S !== 'undefined' && S.cur && S.cur.id) || '',
+          added: Date.now(), due: Date.now(), interval: 0, ease: 2.3, reps: 0, lapses: 0 };
+        await save(old ? Object.assign(old, { formlar: [...new Set([...(old.formlar || []), ...rec.formlar])] }) : rec);
+        toast('Kelime defterine eklendi' + (r ? ' (' + b + ')' : ''), 1600);
       }
       paintSave();
     };
@@ -117,6 +126,13 @@ const KW = (() => {
     const paint = () => {
       if (!alive()) return;
       ipaEl.textContent = st.okunus || '';
+      rootEl.hidden = !st.root; rootEl.textContent = '';
+      if (st.root) {
+        const sp = h('button', { class: 'kwSpk', 'aria-label': 'Kökü dinle', onclick: () => OO.speak(st.root, 0.8) }); setIcon(sp, 'speak');
+        rootEl.append(h('div', { class: 'kwRootHead' }, h('span', { class: 'ooLabel' }, 'Eksiz hali'), ' ', h('b', {}, st.root), st.kOkunus ? h('span', { class: 'kwIpaS' }, ' ' + st.kOkunus) : null, st.kTur ? h('span', { class: 'kwChip' }, st.kTur) : null, sp),
+          st.kAnlam ? h('div', { class: 'l2' }, st.kAnlam) : null);
+      }
+      paintSave();
       tur.hidden = !st.tur; tur.textContent = st.tur;
       if (st.anlam) { meaning.classList.remove('loading'); meaning.textContent = st.anlam; }
       alt.textContent = st.alt.length ? 'Diğer anlamlar: ' + st.alt.join(', ') : '';
@@ -128,11 +144,21 @@ const KW = (() => {
       P.keepVisible();
     };
 
-    const key = 'kw:' + keyOf(word) + '|' + (sentence || '');
+    const key = 'kw2:' + keyOf(word) + '|' + (sentence || '');
     const hit = await AI.cached(key);
     if (hit) { Object.assign(st, hit); paint(); return; }
 
     const jobs = [];
+    // 0) eksiz (kök) hali: running → run
+    st.rootP = KOK.lemmatize(word, sentence).then(async r => {
+      if (!r || !alive()) return;
+      st.root = r.root; paint();
+      const [fw, de] = await Promise.all([freeWord(r.root).catch(() => null), r.entry || KOK.dictEntry(r.root)]);
+      if (fw) { st.kAnlam = fw.anlam; st.kAlt = fw.alt; st.kTur = fw.tur; }
+      if (de) { st.kOkunus = de.okunus; st.kTur = st.kTur || de.tur; st.kTanim = de.tanim; st.kOrnek = de.ornek; }
+      paint();
+    }).catch(() => {});
+    jobs.push(st.rootP);
     // 1) bağlama göre anlam (yapay zeka varsa)
     if (AI.endpoint()) jobs.push(AI.word(word, sentence).then(r => {
       if (r && r.anlam) { st.anlam = r.anlam; st.ctxAi = true; }
@@ -156,10 +182,12 @@ const KW = (() => {
       paint();
     }).catch(() => {}));
     await Promise.all(jobs);
+    paint();
     if (!st.anlam) { meaning.classList.remove('loading'); meaning.textContent = 'Anlam alınamadı. İnternet bağlantını kontrol et.'; return; }
     paint();
-    AI.store(key, { anlam: st.anlam, alt: st.alt, tur: st.tur, okunus: st.okunus, ornek: st.ornek, ornekTr: st.ornekTr, tanim: st.tanim, ctxAi: st.ctxAi, exAi: st.exAi });
-    const f = find(word);                       // kayıtlıysa eksik alanlar tamamlansın
+    AI.store(key, { anlam: st.anlam, alt: st.alt, tur: st.tur, okunus: st.okunus, ornek: st.ornek, ornekTr: st.ornekTr, tanim: st.tanim, ctxAi: st.ctxAi, exAi: st.exAi,
+      root: st.root, kAnlam: st.kAnlam, kAlt: st.kAlt, kTur: st.kTur, kOkunus: st.kOkunus, kTanim: st.kTanim, kOrnek: st.kOrnek });
+    const f = find(st.root || word) || find(word);   // kayıtlıysa eksik alanlar tamamlansın
     if (f && !f.anlam && st.anlam) save(Object.assign(f, { anlam: st.anlam, alt: st.alt, tur: st.tur, okunus: st.okunus, ornek: st.ornek, ornekTr: st.ornekTr, tanim: st.tanim }));
   }
 
@@ -231,6 +259,7 @@ const KW = (() => {
           h('span', { class: 'kwDue' + (x.due <= Date.now() ? ' now' : '') }, dueText(x)));
         if (x.alt && x.alt.length) det.append(h('div', { class: 'l2' }, 'Diğer: ' + x.alt.join(', ')));
         if (x.ornek) det.append(h('div', { class: 'kwDl' }, x.ornek), x.ornekTr ? h('div', { class: 'l2' }, x.ornekTr) : null);
+        if (x.formlar && x.formlar.length) det.append(h('div', { class: 'l2' }, 'Metinde geçen: ' + x.formlar.join(', ')));
         if (x.cumle) det.append(h('div', { class: 'ooLabel' }, 'Kitaptan' + (x.kitap ? ' · ' + x.kitap : '')), h('div', { class: 'kwDl' }, x.cumle));
         det.append(h('div', { class: 'ooRow', style: 'margin-top:10px' },
           h('button', { class: 'ooBtn', onclick: () => OO.speak(x.word, 0.8) }, 'Dinle'),
